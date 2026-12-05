@@ -1,0 +1,395 @@
+{
+  "latest": {
+    "version": "2.0.0a2",
+    "released_at": "2026-12-05T21:31:07Z",
+    "changelog": "htMarquee V2 pre-release 2.0.0a2. A test build: not for general installation.",
+    "min_version": "0.0.1",
+    "tarball_url": "https://github.com/htMarquee/htMarquee_app/releases/download/v2.0.0a2/htmarquee-2.0.0a2.tar.gz",
+    "tarball_sha256": "616a42c6aa335f39d0e33a55a655d8e3f9e68031d8267c99618181c6df83a9ea",
+    "signature_url": "https://github.com/htMarquee/htMarquee_app/releases/download/v2.0.0a2/htmarquee-2.0.0a2.tar.gz.sig",
+    "size_bytes": 50092029,
+    "requires_restart": true
+  },
+  "releases": [
+    {
+      "version": "2.0.0a2",
+      "date": "2026-12-05",
+      "notes": "htMarquee V2 pre-release 2.0.0a2. A test build: not for general installation."
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-11-24",
+      "notes": "### New\n\n- **Trailer sound.** Trailers can now play their sound through the display's\n  HDMI output. Turn on **Trailer Sound** under Settings and set the volume\n  with the slider next to it. It is off by default, applies from the next\n  trailer, and animated posters and slides stay silent. Premiere.\n- **Perpetual licenses.** htMarquee now supports a perpetual Premiere license:\n  it never expires and includes every update released within 12 months of\n  purchase. The License page shows the license type and the date updates run\n  until, and the update panel tells you before installing a version your\n  license doesn't cover. Existing licenses work exactly as before.\n- **Update yt-dlp also updates the YouTube token provider.** One button now\n  keeps everything trailer downloads need up to date. Settings shows the\n  provider's version underneath yt-dlp and tells you when it needs installing\n  or updating.\n- **API tokens.** Create a token for each external service (Home Assistant,\n  your own scripts) under Settings \u2192 Integrations \u2192 API Tokens, so it can use\n  htMarquee without your admin password. Each token can be given an expiry\n  and revoked on its own, and the list shows when each was last used. A token\n  has full control of htMarquee, so treat it like a password. Premiere.\n- **Restart Pi.** Settings \u2192 Maintenance can now restart the whole Raspberry\n  Pi, not just the htMarquee app. The page reloads by itself once the Pi is\n  back, about a minute later.\n\n### Fixes\n\n- **Uploaded trailers now play.** A trailer uploaded to a movie you added by\n  hand was stored but never played, because its length was not recorded.\n  New uploads play as expected; re-upload the trailer of an existing\n  hand-added movie to fix it.\n- **Playlist lighting gives the strip back.** A preset paired with a playlist\n  now switches off with the playlist: when its schedule window ends, the LEDs\n  return to whatever look you had before. Changes you make by hand during the\n  window stay.\n- **Support bundles no longer stall on long log lines.** Creating a support\n  bundle could hang for minutes when a log contained a very long single word\n  (for example an unusually long webhook name). Bundles now build in the\n  usual few seconds regardless of what the logs contain.\n- **App updates now check everything htMarquee installed.** Each app update\n  checks every package that was installed for htMarquee, updates any that\n  need it, and confirms they are all in place before switching to the new\n  version. Operating system packages are not touched by htMarquee; keeping\n  Raspberry Pi OS up to date remains your responsibility.\n- **Updates are a free feature on every tier.** The License page listed\n  one-click updates as Premiere-only, although they have always worked on\n  Matinee. The list is now correct.\n- **Fresh installs can download trailers.** A new install could end up with\n  mismatched parts of the YouTube token provider, which stopped trailer\n  downloads from YouTube. Installs now get a matched pair. If your device is\n  affected, press Update yt-dlp once after updating.\n\n### Under the hood\n\n- **Dependency refresh with a security fix.** The library that signs login\n  sessions (PyJWT) is updated past a batch of published advisories, and the\n  web framework, database layer, and display libraries move to their current\n  releases. No settings or behavior change.\n- **Image library security update.** The library that reads and resizes\n  posters, backdrops, slides and uploaded images (Pillow) is updated past a\n  large batch of published advisories affecting malformed image files.\n- **Memory limits are now enforced.** The limits that protect the display\n  from a runaway background job were not taking effect on Raspberry Pi OS.\n  New installs enable them. Existing devices switch them on during this\n  update; press Restart Pi once afterwards for them to take effect."
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-08-31",
+      "notes": "### The Library Release\n\nThis release makes manually-added movies first-class citizens, tells you\nwhy a trailer failed instead of just \"Failed\", and fixes a handful of\nthings that quietly didn't do what the UI promised.\n\n### New Features\n\n- **Full manual movie editor (Premiere).** Movies you add by hand now\n  carry everything a TMDB movie does: up to ten cast members with\n  headshots, director, studio name and logo, TMDB/Rotten Tomatoes/\n  Metacritic scores, IMDb id, multiple posters with a \"Set as Display\n  Poster\" picker, multiple backdrops, and multiple trailers that rotate\n  just like downloaded ones. Open any manual movie and use the new\n  **Edit Movie** button to change anything after the fact. Manual movies\n  are now a Premiere feature.\n- **Trailer failures explain themselves.** A failed trailer's badge now\n  shows the actual reason on hover \u2014 an out-of-date downloader, a slow\n  token provider, a missing video \u2014 instead of a bare \"Failed\". When the\n  cause is a stale yt-dlp, htMarquee offers to update it on the spot,\n  and after any yt-dlp update it prompts you to restart so the update\n  actually takes effect (previously it didn't until the next restart,\n  with no hint). Settings \u2192 Maintenance also shows whether your yt-dlp\n  is behind the latest release.\n- **Resume from Spotlight.** While a movie is spotlighted on the\n  display, the dashboard shows a **Resume slideshow** button to get back\n  to the rotation \u2014 the next/previous controls are hidden on purpose\n  while a movie is pinned, which used to look like they'd vanished.\n- **Showtimes lookahead can be unlimited.** Set the Lookahead window to\n  0 to surface every future showtime, however far out, and showtimes in\n  a different year now display their year.\n\n\n### Version numbering\n\n- **htMarquee now uses semantic versioning.** Version numbers read\n  MAJOR.MINOR.PATCH: the middle number rises when a release adds new\n  features (like this one), and the last number is reserved for\n  fix-only updates. Under the old numbering this release would have\n  been 1.4.4; it ships as 1.5.0. Nothing about updates, licenses, or\n  your device changes \u2014 only how releases are numbered.\n\n### Fixes\n\n- **Replacing a custom banner works.** Uploading a new banner image over\n  an existing one reported success but kept showing the old banner on\n  the display (and often in the preview). New uploads now apply\n  immediately \u2014 no need to delete the old banner first.\n- **Content Filters now govern the slideshow.** Blocking every movie by\n  rating or genre kept the old rotation playing posters and trailers.\n  The filter now applies to what's on screen: blocked movies drop out of\n  rotation, and if everything is blocked the display clears instead of\n  playing filtered movies.\n- **Multiple trailers and alternate posters truly rotate.** Rotation\n  picked at random and could play the same trailer (or show the same\n  poster) several times in a row; it now cycles through each in turn.\n  The movie card also explains that checking two or more trailers is\n  what enables rotation, and that Spotlight always plays the primary.\n- **Manual movies with a tagline showed no title** in the detail view.\n- **Deleting a manual movie removes all of its files**, including\n  alternate artwork and extra trailers that previously lingered on disk."
+    },
+    {
+      "version": "1.4.3",
+      "date": "2026-08-17",
+      "notes": "### The LED Release\n\nThis release rebuilds htMarquee's LED system end to end: exact per-strip\ncalibration, fifteen new effects, presets with automatic rotation, and\nlights that genuinely follow your TV.\n\n### New Features\n\n- **LED perimeter calibration.** A guided wizard lights your strip one\n  LED at a time while you mark each corner \u2014 measuring exactly how many\n  LEDs each side of your display has and where LED 1 sits. Perimeter\n  effects become pixel-exact on any display shape and any wiring. A\n  quick-pick start-point setting remains for uncalibrated strips.\n- **Fifteen new LED effects**, most of them perimeter-aware:\n  *Car Chase* \u2014 cars race the strip and collide in fiery explosions.\n  *Corner Flames* \u2014 all four corners burn with independent fires.\n  *Cross*, *Cross \u2014 Continuous*, *Cross \u2014 Six Arms* \u2014 light groups\n  rotate the frame in lockstep with eased landings.\n  *Electron* \u2014 cluster pairs slingshot around the display in a precisely\n  timed relay.\n  *Marquee \u2014 Alternating* and *Marquee \u2014 Grand Chase* \u2014 classic\n  theater-bulb looks.\n  *Now Showing Pulse* \u2014 random paired glows on opposite corners.\n  *Poster Glow* \u2014 ambilight for your marquee: every LED takes the color\n  of the poster artwork nearest to it, breathing gently, and re-tints\n  itself as the slideshow changes movies.\n  *Red Carpet* \u2014 red bars above and below, camera flashes up the sides.\n  *Spotlight*, *Spotlight \u2014 Dual*, *Spotlight \u2014 Premiere Night*, and\n  *Spotlight \u2014 Quad* \u2014 beams from lamps below (and above) the poster\n  pierce the frame with a tight entry spot and a wide landing that\n  sweeps the display, from steady pans to chaotic premiere-night\n  searchlights.\n- **LED presets.** Save any strip look by name, re-apply it in one tap,\n  rotate through a chosen set automatically every N movies, or map a\n  preset to a playlist so activating the playlist sets the lights.\n- **LEDs follow your TV.** With CEC sync on, the strip turns on and off\n  with the TV \u2014 including when the TV is switched by its own remote \u2014\n  and no automatic behavior (preset rotation, playlist lighting,\n  follow-display-state) can leave the lights burning while the TV is\n  off. Your own manual controls always win. The CEC connection also\n  now heals itself if the adapter stops responding.\n- **A better speed slider.** One consistent speed curve across every\n  effect: the middle of the bar is each effect's natural tempo, the top\n  is genuinely fast, and the bar is longer for finer control. Breathing\n  and other slow fades are now dramatically smoother at low speeds.\n- **Clearer effect list.** Effects are alphabetical, families group\n  together (Cross, Marquee, Spotlight), and every entry says what\n  drives its colors \u2014 your color picker, a palette, either, or fixed\n  colors. Renamed for clarity: *Twinkle* \u2192 *Paparazzi*, *Theater\n  Chase* \u2192 *Marquee \u2014 Tight*, *Theater Comet* \u2192 *Marquee \u2014 Tail*,\n  *Aurora* \u2192 *Silver Screen*. Retired (they duplicated better effects):\n  *Comet*, *Scanner*, *Fire* (see *Corner Flames*), *Camera Flash*.\n- **\"Follow display state\" LED toggle.** Choose whether the LEDs mirror\n  what the display is doing (ambient when idle, dimmed during playback)\n  or stay under your manual control.\n- **Optional automatic OS security updates.** A new toggle in\n  Settings \u2192 Maintenance lets the operating system install its own\n  security patches in the background. Off by default; htMarquee app\n  updates remain manual either way.\n- **Fresh installs look like a marquee out of the box** \u2014 the top\n  banner now shows \"Coming Soon\" from first boot.\n- **Playlists page tidied up.** My Playlists and Playlist Schedule are\n  now collapsible sections, so a long playlist list no longer buries\n  the scheduler.\n- **Showtimes keeps itself tidy.** Upcoming showings sort to the top\n  (soonest first) with past ones sunk to the bottom, and showings more\n  than three days past their date are removed automatically.\n\n### Support & Diagnostics\n\n- **One-button \"Send to Support.\"** The support-bundle dialog can now\n  deliver diagnostics straight to htMarquee support.\n- **Far more useful diagnostics.** Bundles now include service journals,\n  update and license status, display logs, system health, storage\n  breakdown, and a warnings-and-errors history.\n- **Bundles never contain credentials.** API keys, tokens, and passwords\n  are scrubbed from every file; secret settings appear only as set or\n  unset.\n\n### Fixes\n\n- **API keys are no longer written to the device's log file**, and noisy\n  per-request logging was quieted.\n\n- **Custom LED configurations no longer reset.** Playing a movie could\n  revert a custom LED color or effect to the default warm white when\n  playback ended. Your configuration now stays put.\n- **LED settings survive restarts reliably.** Turning the strip off from\n  a smart-home system was forgotten after a restart; custom color\n  palettes fell back to the default after a reboot; and an off-then-on\n  strip lost its effect across a restart. All are remembered correctly.\n- **The LED start-point setting actually applies now.** Selections in\n  the start-point picker previously never reached the strip.\n- **Display rotation is always available.** The rotation control\n  vanished whenever display detection failed; it now stays put.\n- **Brighter strips within the same power budget.** The LED current\n  limiter was far more conservative than the configured limit required;\n  brightness-limited strips can now run substantially brighter, still\n  safely within the configured current.\n- **RGBW strips show true white during effects.** Effects previously\n  used only the color LEDs; they now use the dedicated white LED the\n  same way solid colors do, removing a visible brightness jump.\n- **Smart-home (WLED) control is more robust.** Power toggling now\n  restores the running effect, malformed commands can no longer break\n  the Hardware status page, and WLED apps can discover the device.\n- **LED strip stays dark when off.** Adjusting brightness or loop mode\n  while the strip was powered off could light it unexpectedly.\n- **The website's purchase page is one click away** from the license\n  request screen.\n- **Cleaner phone layout.** The Movies filter checkboxes no longer\n  scatter across the screen on a narrow display, and the System\n  Metrics tiles line up in an even grid.\n- **The LED chipset list no longer offers two chipsets that could not\n  be saved.** TM1814 and WS2814 appeared in the dropdown but were\n  rejected on save; both are removed, leaving the six the hardware\n  actually drives."
+    },
+    {
+      "version": "1.4.2",
+      "date": "2026-08-05",
+      "notes": "### Security\n\n- **License verification now uses its own dedicated signing key**, separate from\n  the key that signs software updates. Licenses issued before this release must\n  be re-issued (no customer licenses were affected)."
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-08-04",
+      "notes": "### Fixes\n\n- **Showtimes board no longer hidden behind a poster.** After a movie shown with\n  an animated poster and no trailer, the \"Playing Soon\" board could be covered by\n  a blank, banner-less copy of that movie's poster for the whole showtimes\n  duration. The board now displays correctly.\n- **Animated posters play at the right speed on first show.** The first animated\n  poster after the display starts up could run in slow motion (about half speed)\n  at 4K; it now plays at full speed from the start.\n- **Video slides play at the right speed too.** The same slow-motion problem\n  affected video slides \u2014 the first time each one played after a restart or an\n  update, it could run at about half speed. Slides now play at full speed\n  immediately.\n- **Trailers download in a format your Pi can play smoothly \u2014 without giving\n  up quality.** Some trailers were being fetched in a video format the Pi 5\n  cannot decode fast enough, causing stutter. htMarquee now prefers full-HD\n  downloads it can play cleanly, and converts high-frame-rate trailers once at\n  download time so they stay both sharp and smooth.\n- **High-frame-rate trailers no longer play in slow motion.** Trailers at 50\n  or 60 frames per second could play at roughly half speed on the display.\n  They now play at normal speed \u2014 including ones already in your library.\n- **The trailer list now shows only trailers you actually have.** A\n  long-standing issue could mark alternate trailers as \"downloaded\" when they\n  weren't, showing duplicate entries that all played the same video \u2014 and\n  deleting one of them could remove a real trailer's file. The list now cleans\n  itself up automatically on startup, and deleting a trailer can never remove\n  another trailer's file.\n- **Backups now remember your display orientation.** The screen-rotation\n  setting wasn't included in backups, so restoring onto a new device could\n  leave a rotated display back at its default orientation. Backups now capture\n  it and restores apply it automatically.\n- **Scheduled playlists stay in their date range after a restart.** A playlist\n  limited to a season \u2014 a Christmas list, say \u2014 could briefly take over after a\n  reboot even outside its dates. It now waits for its date window, restart or\n  not.\n- **The web app stays responsive while it works with images.** Uploading a\n  banner, slide or format icon, or generating a colour theme from a poster,\n  could briefly freeze the rest of the app and stall the display. That work now\n  happens in the background.\n- **Backup restore repairs your library again.** After restoring a backup, the\n  automatic repair that re-fetches any missing poster or backdrop art was\n  silently skipped; it now runs as intended.\n- **TV power control is more reliable.** If an HDMI-CEC on/off command doesn't\n  reach the TV on the first try (some TVs occasionally don't respond in time) \u2014\n  whether from the schedule or the power buttons \u2014 htMarquee now retries\n  automatically instead of giving up.\n- **Enabling HTTPS can no longer lock you out.** If HTTPS is turned on but its\n  certificate is missing, htMarquee now stays reachable over plain HTTP instead\n  of becoming unreachable.\n\n### Security\n\n- **Updated image and file-upload handling.** Picked up the latest security\n  releases of the third-party libraries htMarquee uses to read uploaded images\n  and receive file uploads.\n- **The display no longer leaves local screen access open.** A permission needed\n  only by a retired video playback path was being granted on every boot; it is\n  now granted only if that path is actually in use."
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-07-11",
+      "notes": "### Dashboard\n\n- New **Display Preview** card (Premiere): see exactly what's showing on your\n  poster display, right from the dashboard. It refreshes every 30 seconds while\n  you're viewing, a refresh button grabs an instant update, and clicking the\n  image opens a larger view. Nothing is captured when you're not looking, and\n  nothing is ever written to the SD card.\n- Fixed the Now Showing card layout: long taglines and the cast list no longer\n  spill outside the card \u2014 the cast is now a scrollable row."
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-07-10",
+      "notes": "### Network\n\n- You can now manage the device's network from **Settings \u2192 Network**: set a\n  static IP or use DHCP for the wired and Wi-Fi connections independently, and\n  turn the Wi-Fi radio on or off.\n- New **Prefer wired** option \u2014 when enabled, the device automatically falls back\n  to Wi-Fi if the Ethernet connection loses internet, and switches back to wired\n  when it returns.\n\n### Display\n\n- Fixed slow, jerky trailer playback (and a stray video box that could appear\n  over a trailer). Trailers now play at full, smooth speed again.\n\n### Reliability\n\n- Your display's rotation is now kept across updates \u2014 updating no longer resets\n  a portrait-mounted screen back to its default orientation.\n\n### Performance\n\n- Smoother Showtimes screen, and no brief stutter the first time a movie's\n  trailer plays."
+    },
+    {
+      "version": "1.2.9",
+      "date": "2026-07-09",
+      "notes": "### Display\n\n- The theater format badges (4K, Dolby Atmos, and the like) now sit in the\n  bottom corners of the poster, so a long tagline no longer overlaps them.\n- When you remove the last movie from the playlist, the display now shows the\n  \"add some posters\" setup screen instead of leaving the removed movie's poster\n  on screen.\n- If a movie's animated poster can't be read, the display now falls back to its\n  regular poster instead of showing a black panel.\n\n### Reliability\n\n- Refreshing a movie now updates the on-screen poster and trailer right away,\n  instead of waiting for the next playlist cycle.\n- The display recovers cleanly after a brief network drop \u2014 a previous movie's\n  animated poster no longer lingers after it reconnects.\n- Fixed a storage leak where removing cached movies left orphaned trailer files\n  behind \u2014 automatic cleanup now reclaims the space it should.\n- Background network and metadata tasks now recover from temporary errors\n  instead of quietly stopping until the next restart.\n- Faster startup on devices with large trailer libraries.\n\n### Performance\n\n- Lower memory use on the device, and smoother animated-poster and trailer\n  playback \u2014 eliminated the repeated stutter when a title comes back around in\n  the slideshow.\n\n### Security\n\n- Broad security hardening: a flood of wrong passwords can no longer lock the\n  real owner out, and backups, server integrations, and the media library are\n  better protected on shared networks.\n- Hardened the on-device update process so it can only modify the app's own\n  files.\n\n### Web app\n\n- The **Check for Updates** button no longer falsely reports you're on the\n  latest version when your login session has expired.\n- Fixed the mobile **Install App** button blanking the whole app. The app can\n  now be installed to a phone's home screen; the button appears when your\n  device trusts the display's security certificate.\n\n### Other\n\n- Added third-party attribution notices (TMDB, bundled fonts)."
+    },
+    {
+      "version": "1.2.8",
+      "date": "2026-07-08",
+      "notes": "### Display\n\n- The theater format badges (4K, Dolby Atmos, and the like) now sit in the\n  bottom corners of the poster, so a long tagline no longer overlaps them.\n- When you remove the last movie from the playlist, the display now shows the\n  \"add some posters\" setup screen instead of leaving the removed movie's poster\n  on screen.\n\n### Reliability\n\n- Refreshing a movie now updates the on-screen poster and trailer right away,\n  instead of waiting for the next playlist cycle.\n- The display recovers cleanly after a brief network drop \u2014 a previous movie's\n  animated poster no longer lingers after it reconnects.\n- Fixed a storage leak where removing cached movies left orphaned trailer files\n  behind \u2014 automatic cleanup now reclaims the space it should.\n- Background network and metadata tasks now recover from temporary errors\n  instead of quietly stopping until the next restart.\n- Faster startup on devices with large trailer libraries.\n\n### Performance\n\n- Lower memory use on the device, and smoother animated-poster and trailer\n  playback \u2014 eliminated the repeated stutter when a title comes back around in\n  the slideshow.\n\n### Security\n\n- Broad security hardening: a flood of wrong passwords can no longer lock the\n  real owner out, and backups, server integrations, and the media library are\n  better protected on shared networks.\n\n### Web app\n\n- The **Check for Updates** button no longer falsely reports you're on the\n  latest version when your login session has expired.\n- Fixed the mobile **Install App** button blanking the whole app. The app can\n  now be installed to a phone's home screen; the button appears when your\n  device trusts the display's security certificate.\n\n### Other\n\n- Added third-party attribution notices (TMDB, bundled fonts)."
+    },
+    {
+      "version": "1.2.7",
+      "date": "2026-07-05",
+      "notes": "### Display\n\n- New **Vertical Position** option in Settings \u2192 Hardware \u2192 Display: choose\n  whether your TV is rotated right (90\u00b0) or left (270\u00b0) into portrait. After\n  changing it you'll be offered a display restart to apply the new position.\n\n### Cache library\n\n- Movie cards now show an **eye-off** badge for titles tied to a date-scoped\n  playlist (hidden from regular rotation until that playlist is active) and a\n  **spotlights** badge for titles with scheduled showtimes.\n- New Cache filters \u2014 show only movies in regular rotation, tied to a\n  date-scoped playlist, in any playlist, or with scheduled showtimes \u2014 and they\n  combine.\n\n### Security & reliability\n\n- Fixed a problem where restoring a backup could corrupt the movie\n  database, leaving the device unable to load its library after the\n  restore. Restores now complete cleanly.\n- Internal security and reliability improvements."
+    },
+    {
+      "version": "1.2.6",
+      "date": "2026-06-03",
+      "notes": "### Scheduled Showings\n\n- Showtimes that have already ended now clear themselves automatically within a\n  few minutes, instead of lingering until the next change. The grace period\n  after a showtime ends is now 1 hour.\n- The \"Schedule Showing\" button has moved from the movie grid onto the movie\n  detail view, where it opens pre-filled for that movie.\n\n### Image Integrity\n\n- htMarquee now records a fingerprint of every cached poster, backdrop, and\n  trailer, so it can catch artwork that has gone wrong \u2014 for example a poster\n  file that ended up showing the wrong movie \u2014 not just artwork that's missing.\n- \"Repair Library\" now checks image content as well as presence, and a new\n  \"Rebuild Image Integrity\" button re-downloads all artwork to fix corruption\n  and refresh the fingerprints.\n\n### Backups\n\n- Backups and restores now verify file integrity, and the database is\n  integrity-checked before a restore is trusted \u2014 so a corrupted backup is\n  caught rather than restored over your working library.\n\n### Display\n\n- The DTS-HD Master Audio format badge is now legible on the display (it was\n  rendering too dark to read against the background).\n- Fixed a problem where the display could end up running twice after a restart\n  or update, slowly increasing memory use over time. The display now runs as a\n  single managed process.\n\n### Trailers\n\n- Trailers that were downloaded but silently never played (their length wasn't\n  recorded) now play correctly, and any already in that state are repaired\n  automatically.\n- A trailer whose file has gone missing or can no longer be downloaded is now\n  cleaned up automatically, so the display never tries to play a trailer that\n  isn't there.\n\n### Other\n\n- Fixed the Dashboard \"Playlists\" count showing 0 when playlists existed.\n- The Disk Usage bar now shows space used by backups as its own segment.\n- Removed the QR code / Remote Access panel from Network settings."
+    },
+    {
+      "version": "1.2.5",
+      "date": "2026-06-01",
+      "notes": "### Showtimes\n\n- The per-showing backdrop option is now labeled \"Show a random backdrop each\n  time\" (previously \"Cycle backdrops\") so its effect is clearer.\n\n### Reliability\n\n- Software updates now apply automatically after you install them \u2014 previously an\n  update could finish staging but not take effect until a manual restart.\n- The \"update available\" prompt now shows and clears reliably.\n- TV power and input status (HDMI-CEC) now update reliably in the web app.\n- More robust trailer downloads."
+    },
+    {
+      "version": "1.2.4",
+      "date": "2026-05-31",
+      "notes": "### Showtimes\n\n- With \"Cycle backdrops\" enabled, the Showtimes screen now shows a different\n  backdrop every time it appears \u2014 previously it kept the same one until the\n  next refresh.\n\n### Updates, reliability & security\n\n- More reliable software updates: an update that introduces a new dependency\n  now installs it correctly.\n- Stronger abuse protection on the login, setup, and license screens.\n- Additional hardening of network configuration, dependency versions, and the\n  release build pipeline."
+    },
+    {
+      "version": "1.2.3",
+      "date": "2026-05-31",
+      "notes": "### Reliability & Showtimes\n\n- Editing a Showtime no longer silently turns off its \"Cycle backdrops\"\n  setting \u2014 your choice now sticks when you change other fields.\n- Enabling \"Cycle backdrops\" now reliably downloads the movie's alternate\n  backdrops in the background (this had quietly stopped working).\n- Steadier display: slideshow phase updates are no longer occasionally\n  dropped, and playing a video Showtime or slide no longer causes a brief\n  stall.\n- The offline/online indicator and the live update-progress bar now\n  refresh reliably.\n- After a factory reset, a device with a custom name now redirects you to\n  the correct address.\n\n### Security & hardening\n\n- The over-the-air update system now downloads over verified TLS and\n  requires a matching checksum and signature before installing.\n- Tightened the web app, settings, and backup/restore: stricter input\n  validation, tighter TLS private-key permissions, and a size limit that\n  rejects malformed restore archives.\n- Reduced the background service's system privileges."
+    },
+    {
+      "version": "1.2.2",
+      "date": "2026-05-29",
+      "notes": "### Showtimes (Premiere)\n\n- **Enable / disable Showtimes** \u2014 a new master switch at the top of\n  the Showtimes settings panel turns the whole feature off without\n  having to delete your scheduled entries. The Showtimes screen stops\n  appearing in the slideshow until you turn it back on.\n- **Cycle backdrops on each appearance** \u2014 a new checkbox on each\n  Showtime entry. When enabled, the Showtimes screen rotates through\n  every available backdrop for that movie (the primary plus every\n  alternate) randomly each time it appears, so the same movie looks\n  fresh across consecutive showings.\n  - Enabling automatically downloads every TMDB backdrop for the movie\n    in the background \u2014 no need to manually pick them one at a time.\n  - Works alongside the existing \"pick a specific backdrop\" picker:\n    leave cycling off for one specific image, turn it on when you want\n    variety."
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-05-29",
+      "notes": "### Library Repair (new)\n\n- **New: Repair Library** \u2014 htMarquee now self-heals missing posters\n  and backdrops in your library, fixing a long-standing issue where the\n  storage janitor could quietly delete cached image files and leave\n  movies showing blank thumbnails on the marquee and in the web UI.\n  - **Manual button** in Settings \u2192 Maintenance: scan your library and\n    re-download anything missing. Shows live progress and a final\n    \"repaired N / failed N\" summary.\n  - **Automatic after a restore** \u2014 when a backup is restored from\n    another device (or an older backup that didn't capture all\n    images), the repair sweep runs automatically so the screen is full\n    again without you having to do anything.\n  - **Scheduled sweep** \u2014 Off / Daily / Weekly at a configurable hour\n    (default weekly at 4 AM local).\n- **Showtimes self-heal** \u2014 if the Showtimes screen finds a movie\n  without a cached backdrop, it now silently queues a re-download in\n  the background, so the next time that movie appears its backdrop is\n  there.\n- Posters were already self-healing in v1.1.6. Backdrops join now \u2014\n  same TMDB-CDN download path, same atomic write semantics."
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-05-29",
+      "notes": "### Showtimes (Premiere)\n\n- **New: Showtimes** \u2014 a fullscreen interstitial that announces what's\n  playing soon, perfect for upcoming-features signage in a home theater\n  lobby.\n  - New **Showtimes** tab lists upcoming movies; pick from your library or\n    search TMDB to schedule a movie that isn't cached yet (the system\n    caches it for you).\n  - Each entry is one movie on one date, with up to **three show times**\n    per date.\n  - Up to **four movies per screen**, each on its TMDB backdrop image with\n    slow Ken Burns motion. Title, date, and show times overlay the\n    backdrop in consistent square-cornered badges.\n  - **Auto-arranged layout** \u2014 if there are fewer than four upcoming\n    showings, the screen centers them with a subtle warm bokeh\n    cinema background filling the gaps.\n  - **Configurable header** \u2014 your own text (e.g. \"Playing Soon\",\n    \"Upcoming Features\"), font, color, and size. The header text\n    auto-shrinks if it would overflow at the chosen size.\n  - **Schedule controls** \u2014 choose how often the screen appears\n    (every N posters), how far ahead to look (days), how long it stays\n    on (5\u201330 seconds), and how long after a start time to keep a\n    showing visible.\n  - Movie cards now have an **Add Showtime** button to pre-fill the form\n    for that movie.\n  - Optional: pick an alternate backdrop from TMDB if you prefer a\n    different image for a particular showing.\n- **Library protection** \u2014 movies referenced by a Showtime are protected\n  from being deleted by the library cleaner. Trying to delete such a\n  movie surfaces a clear message listing the blocking Showtimes."
+    },
+    {
+      "version": "1.1.6",
+      "date": "2026-05-27",
+      "notes": "### Posters\n\n- Missing or corrupted movie posters now re-download automatically in the\n  background, filling in gaps without any manual action.\n\n### Backups & Restore\n\n- **New: choose how a restore handles posters already on the device.** The\n  restore dialog now offers three modes:\n  - **Reconcile** (default) \u2014 restore the backup's library and clear out\n    leftover posters that aren't part of it.\n  - **Merge** \u2014 keep both the current posters and the restored ones.\n  - **Replace** \u2014 wipe existing posters and restore only the backup's.\n- **Restoring onto a different device now explains the license status.**\n  Licenses are tied to the original device, so a restored license shows as\n  invalid on new hardware \u2014 you'll now see a clear message saying it's\n  registered to a different device and needs reactivating, instead of a bare\n  \"invalid\".\n\n### Installation & Updates\n\n- Fixed a bug where installing or updating on a Raspberry Pi with no Wi-Fi\n  (Ethernet only) could stop before the display service started, leaving the\n  screen offline. Ethernet-only devices now install and start reliably."
+    },
+    {
+      "version": "1.1.5",
+      "date": "2026-05-26",
+      "notes": "### Backups & Restore\n\n- **Fixed a data-loss bug during restore.** A large backup could briefly fill\n  enough of the SD card that the automatic storage cleanup kicked in and deleted\n  cached movies mid-restore \u2014 on one cross-device restore it removed 112 of 276\n  movies. Restores now pause the cleanup until they finish, don't count the\n  in-progress backup file against free space, and protect just-restored movies\n  from eviction.\n- **Restoring onto a different device no longer changes that device's network\n  settings \u2014 unless you want it to.** The restore dialog's \"Keep current network\n  settings\" option (on by default) now genuinely preserves the target's IP,\n  hostname, and mDNS name; before, it could silently leave them overwritten by\n  the backup. Unchecking it still restores the backup's network settings \u2014 the\n  right choice when replacing a dead device with an identical one.\n- **Restore now checks free space first** and refuses with a clear message if the\n  backup won't fit, instead of starting and failing partway through.\n- Restoring a backup now ends with a clear \"Restart Required\" modal \u2014 one click\n  restarts the server to finish applying any schema migrations added since the\n  backup was taken.\n- Restore and update progress now update reliably in the web UI while work is in\n  progress."
+    },
+    {
+      "version": "1.1.4",
+      "date": "2026-05-24",
+      "notes": "### Display\n\n- \"Now Showing\" on the dashboard now shows each movie's tagline instead of repeating the display banner text under every title.\n- Fixed the time countdown and \"ends at\" text being cut off at the screen edge during Jellyfin/Plex playback \u2014 they're now inset from the edge.\n- Fixed the tagline overlapping the \"ends 12:07 PM\" text on Jellyfin/Plex playback. The tagline now truncates with an ellipsis when it would collide with the side time text, and renders at full opacity once visible.\n- Fixed the \"Use as App Theme\" button on a movie card doing nothing.\n\n### Trailers\n\n- Added a \"Re-detect black bars\" button under Settings \u2192 Trailers to re-evaluate every cached trailer's letterboxing. Useful when trailers slipped through the initial detection.\n- Fixed black-bar detection on Debian Trixie \u2014 the ffmpeg 7 cropdetect filter needed more sample frames than the older pipeline gave it, so many trailers were silently passing through with bars intact. After installing the update, re-run \"Re-detect black bars\" once to fix existing trailers.\n- Custom YouTube trailer downloads now report real success or failure. Previously, clicking \"Download\" on a pasted YouTube URL showed \"Downloading custom trailer...\" and that was the last you'd hear about it \u2014 there was no follow-up if the download actually finished or failed. Now you get a clear toast within ~30 seconds: a success message with the trailer duration, or an explanation if the video was unavailable / age-restricted / otherwise broken.\n- Fixed \"orphan trailer file\" bug where a service restart in the narrow window between yt-dlp finishing a download and the DB commit could leave a fully-downloaded trailer file invisible to the app forever. The boot-time reconciliation now finds these orphans on every restart and links them back to the movie automatically (previously only resynced files for movies that already thought they had a trailer).\n\n### Storage & performance\n\n- Storage Janitor now defaults its cleanup thresholds to 51% of the SD card on a fresh install, so a full system backup always fits on the same card.\n- Backend memory usage dropped by ~450 MB at idle. On 2 GB Pi hardware this keeps the system comfortably below the OOM line even during heavy trailer-processing bursts.\n- **Fixed a data-loss bug** where the Storage Janitor would evict cached movies to \"free up disk space\" that was actually a user-created backup file. A 13 GB backup ZIP could trigger eviction of 100+ movies as collateral damage. The janitor now correctly excludes the backups directory from the disk-pressure calculation, and the Storage UI shows backup file size as its own category so you can see what's actually using disk.\n\n### Library\n\n- Movie lists now sort library-style: a leading \"The\", \"A\", or \"An\" is ignored when alphabetizing. *The Dark Knight* sorts under D, *An American Tail* under A(merican), etc. The full title still displays unchanged. Existing libraries get the new sort order automatically on update \u2014 no rebuild needed.\n\n### Settings & Now-Cache UI\n\n- Custom banner text now shows a live \"N / 50\" character counter that turns amber past 28 characters.\n- Banner auto-fits font size to the message only when the message or font actually changes \u2014 manual slider tweaks are no longer overwritten on the next save.\n- Better defaults for the trailer overlay: 12.5% vertical offset and 25% poster opacity during trailer playback.\n- The Display Poster Resolution dropdown no longer loads blank on first open.\n- Auto-cache defaults lowered to 5/day and 20 total (was 20/100) so the system uses less network bandwidth out of the box.\n- Cache tab: genre chips no longer jammed against the movie grid (now spaced like the Discover tab), and the sort / rating / \"favorites only\" filters work again.\n- Format-badge assign and delete buttons work again.\n- Setting a preferred poster on a movie immediately updates the movie card image, not just the display.\n\n### Integrations & auth\n\n- HDMI-CEC enable toggle now shows a \"Requires restart\" hint and prompts you to restart immediately when you turn it on (instead of leaving the change in an \"applied later\" limbo).\n- HTTPS\u2194HTTP protocol toggle no longer leaves you stuck on a login loop after the server restart.\n- Matinee tier's 50-movie cap now shows a clear cap message instead of logging you out when you try to add the 51st.\n- Pause-timeout setting (under Integrations) and the whole Playback Behavior section are now properly gated behind a Premiere license.\n- License page redirect text fixed: \"redirected to the htMarquee website\" (was \"Lemon Squeezy\").\n- License-request: now shown inline with Copy + Download buttons in a dark monospace box, sized to its content.\n- Cert upload validates the uploaded cert against the existing private key before applying \u2014 gives specific error messages instead of a generic failure when the cert and key don't match.\n\n### Hostname & network identity\n\n- The setup wizard now has a \"Pick a Name\" step that lets you choose this device's network name (e.g. `htmarquee-livingroom.local`) instead of the default `htmarquee.local`. If another htMarquee is already on your network, the wizard warns you so you can pick something unique.\n- Settings \u2192 Environment now shows a live availability check next to the mDNS Hostname and System Hostname fields \u2014 if the name you type is already claimed by another device on the LAN, you'll see a warning with the conflicting IP, but you can still save (useful when replacing an existing device).\n- Hostname changes require a restart to take effect, same as port/HTTPS changes. The Settings UI prompts for the restart automatically.\n- Fixed timezone and NTP-server changes silently not taking effect \u2014 the saved value was persisted but never applied to the OS clock until the next service restart, with no prompt. These now correctly trigger the \"Restart required\" banner like other env-config fields.\n\n### Hardware\n\n- Fixed CEC quick-panel buttons firing N times after switching tabs N times."
+    },
+    {
+      "version": "1.1.3",
+      "date": "2026-05-18",
+      "notes": "### Display\n\n- \"Now Showing\" on the dashboard now shows each movie's tagline instead of repeating the display banner text under every title.\n- Fixed the time countdown and \"ends at\" text being cut off at the screen edge during Jellyfin/Plex playback \u2014 they're now inset from the edge.\n- Fixed the tagline overlapping the \"ends 12:07 PM\" text on Jellyfin/Plex playback. The tagline now truncates with an ellipsis when it would collide with the side time text, and renders at full opacity once visible.\n- Fixed the \"Use as App Theme\" button on a movie card doing nothing.\n\n### Trailers\n\n- Added a \"Re-detect black bars\" button under Settings \u2192 Trailers to re-evaluate every cached trailer's letterboxing. Useful when trailers slipped through the initial detection.\n- Fixed black-bar detection on Debian Trixie \u2014 the ffmpeg 7 cropdetect filter needed more sample frames than the older pipeline gave it, so many trailers were silently passing through with bars intact. After installing the update, re-run \"Re-detect black bars\" once to fix existing trailers.\n\n### Storage & performance\n\n- Storage Janitor now defaults its cleanup thresholds to 51% of the SD card on a fresh install, so a full system backup always fits on the same card.\n- Backend memory usage dropped by ~450 MB at idle. On 2 GB Pi hardware this keeps the system comfortably below the OOM line even during heavy trailer-processing bursts.\n\n### Settings & Now-Cache UI\n\n- Custom banner text now shows a live \"N / 50\" character counter that turns amber past 28 characters.\n- Banner auto-fits font size to the message only when the message or font actually changes \u2014 manual slider tweaks are no longer overwritten on the next save.\n- Better defaults for the trailer overlay: 12.5% vertical offset and 25% poster opacity during trailer playback.\n- The Display Poster Resolution dropdown no longer loads blank on first open.\n- Auto-cache defaults lowered to 5/day and 20 total (was 20/100) so the system uses less network bandwidth out of the box.\n- Cache tab: genre chips no longer jammed against the movie grid (now spaced like the Discover tab), and the sort / rating / \"favorites only\" filters work again.\n- Format-badge assign and delete buttons work again.\n- Setting a preferred poster on a movie immediately updates the movie card image, not just the display.\n\n### Integrations & auth\n\n- HDMI-CEC enable toggle now shows a \"Requires restart\" hint and prompts you to restart immediately when you turn it on (instead of leaving the change in an \"applied later\" limbo).\n- HTTPS\u2194HTTP protocol toggle no longer leaves you stuck on a login loop after the server restart.\n- Matinee tier's 50-movie cap now shows a clear cap message instead of logging you out when you try to add the 51st.\n- Pause-timeout setting (under Integrations) and the whole Playback Behavior section are now properly gated behind a Premiere license.\n- License page redirect text fixed: \"redirected to the htMarquee website\" (was \"Lemon Squeezy\").\n- License-request: now shown inline with Copy + Download buttons in a dark monospace box, sized to its content.\n- Cert upload validates the uploaded cert against the existing private key before applying \u2014 gives specific error messages instead of a generic failure when the cert and key don't match.\n\n### Hardware\n\n- Fixed CEC quick-panel buttons firing N times after switching tabs N times."
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-05-13",
+      "notes": "### Under the hood\n\n- Substantial internal cleanup of the backend codebase. Feature routes moved into per-feature folders, startup logic extracted from main.py into a separate bootstrap module, and new pre-flight checks added so future releases catch obfuscation regressions sooner. No user-visible changes."
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-05-12",
+      "notes": "### Reliability\n\n- Fixes fresh installs from htmarquee.com. The v1.1.0 release tarball was missing the bundled installer, so first-time installs failed partway through. Existing systems updating via OTA were not affected."
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-05-12",
+      "notes": "### Reliability\n\n- OTA updates run in a separate background service. Update installs survive crashes or freezes that would previously have left the Pi in a half-installed state.\n- Restoring backups is much more reliable, even very large ones. The restore pipeline runs in its own background service with isolated memory, so a heavy restore can't take down the rest of the Pi.\n- The Restore-from-backup page now handles very large backups (8GB+) directly from the browser. The upload is automatically split into chunks so memory stays bounded regardless of backup size, and a single failed chunk retries instead of restarting the whole upload.\n- Settings saves are faster and no longer collide with each other.\n\n### Behind the scenes\n\n- Significant internal restructuring for long-term maintainability."
+    },
+    {
+      "version": "1.0.62",
+      "date": "2026-05-12",
+      "notes": "### Behind the scenes\n\n- **Frontend modularization completed.** The remaining feature code\n  in the main `app.js` script \u2014 settings tabs, hardware controls,\n  environment config, backup/restore, cache management, dashboard,\n  and more \u2014 moved into dedicated per-feature modules. No user-visible\n  change; the page loads and behaves identically."
+    },
+    {
+      "version": "1.0.61",
+      "date": "2026-05-11",
+      "notes": "### Fixes\n\n- **Cleaner cache deletion.** Removing a cached movie \u2014 through the\n  \"Delete from cache\" button, the broken-cache cleanup, or the\n  block-a-movie flow \u2014 now also removes the movie's trailer metadata\n  rows and any extra trailer variants the \"Download All\" button had\n  previously downloaded. Before this fix, those entries were\n  orphaned in the database and on disk.\n\n- **Demo content survives reinstall.** If you deprovision and\n  reinstall, the shipped demo movie (Big Buck Bunny) and demo slide\n  now come back correctly. Previously the seed markers in the\n  preserved data directory caused the seeder to skip, leaving\n  orphaned media on disk.\n\n### Behind the scenes\n\n- **Frontend modularization continued.** Internal frontend modules\n  now communicate exclusively through ES module imports \u2014 the last\n  cross-feature `window.X` bridges between modules were retired.\n  No user-visible change."
+    },
+    {
+      "version": "1.0.59",
+      "date": "2026-05-07",
+      "notes": "### Behind the scenes\n\n- **Architecture cleanup, continued.** Settings saves now use per-key\n  locks, removing a class of sporadic \"database is locked\" errors when\n  multiple settings change at once. Internal websocket and\n  state-machine contracts were tightened. No user-facing changes this\n  release."
+    },
+    {
+      "version": "1.0.58",
+      "date": "2026-05-07",
+      "notes": "### Behind the scenes\n\n- **Internal architecture cleanup.** Foundations for the next batch of\n  features: a typed event bus, a declarative settings registry, and the\n  start of frontend modularization. No user-facing changes this release."
+    },
+    {
+      "version": "1.0.56",
+      "date": "2026-05-02",
+      "notes": "### Fixes\n\n- **Backups now capture the database accurately.** Previously a small\n  number of recent changes could be missing from a backup, causing\n  subtle inconsistencies after restore.\n- **Backups now include the license file.** Restoring on a fresh Pi\n  keeps your Premiere tier intact without re-uploading the license.\n- **Trailer black-bar removal handles longer trailers reliably.**\n  Previously trailers around three minutes or more could time out during\n  analysis and skip the auto-crop step.\n- **Variable-aspect trailers preserve their full image.** Modern trailers\n  that shift aspect ratio mid-clip (IMAX expansion, anamorphic sequences)\n  no longer get over-cropped \u2014 when the aspect varies, the crop is\n  skipped or kept conservative so nothing important gets cut off.\n- **Animated movie posters no longer flash to static before the next\n  movie.** Previously, when an animated poster cycled to the next movie,\n  the marquee briefly showed the static version of the same poster\n  before the transition. The animated frame now holds smoothly through\n  the crossfade."
+    },
+    {
+      "version": "1.0.55",
+      "date": "2026-04-29",
+      "notes": "### Fixes\n- **Backups now capture the database accurately.** Previously a small number of recent changes could be missing from a backup, causing subtle inconsistencies after restore.\n- **Backups now include the license file.** Restoring on a fresh Pi keeps your Premiere tier intact without re-uploading the license."
+    },
+    {
+      "version": "1.0.53",
+      "date": "2026-04-29",
+      "notes": "### Fixes\n- **Self-healing posters.** When a movie's poster file is missing, the slideshow skips that movie cleanly (no blank frame) and re-downloads the poster in the background. The repaired poster appears on the next rotation.\n- **Boot-time poster check.** On startup, htMarquee verifies every cached movie's poster file is present and re-downloads any that are missing."
+    },
+    {
+      "version": "1.0.51",
+      "date": "2026-04-28",
+      "notes": "### Fixes\n- **HTTP \u21c4 HTTPS protocol switch race:** toggling Enable HTTPS and clicking Restart no longer lands on \"connection refused\". The page now waits for the server to be fully ready before reloading on the new protocol."
+    },
+    {
+      "version": "1.0.50",
+      "date": "2026-04-24",
+      "notes": "### Fixes\n- Fix first-time backup failing on fresh installs."
+    },
+    {
+      "version": "1.0.49",
+      "date": "2026-04-24",
+      "notes": "### Fixes\n- A/B slot OTA updates no longer risk losing your data, settings, or license. Fresh v1.0.49 installs get the correct layout automatically; existing installs are migrated on the next install or update."
+    },
+    {
+      "version": "1.0.48",
+      "date": "2026-04-24",
+      "notes": "### Fixes\n- \"Failed to configure A/B slot mode\" error during in-app updates is fixed. If you hit this on v1.0.47 or earlier, re-run the install command to recover:\n\n  `curl -sSL https://htmarquee.com/install.sh | sudo bash`"
+    },
+    {
+      "version": "1.0.47",
+      "date": "2026-04-24",
+      "notes": "### Fixes\n- **Toggling \"Enable HTTPS\" no longer locks you out.** The save action now prompts \"Restart now?\" and reloads the page on whichever protocol the server comes back up on.\n- **Switching auth mode (PIN \u2194 Password) now prompts for a fresh credential** before saving. Previously the old credential was silently reused under the new mode.\n- **Changing auth mode signs you out and rotates the session.** Open tabs and stale cookies can't keep acting under the old credential.\n- **Switching auth mode to \"None\" shows a security confirmation** before stripping authentication.\n- **Network changes** (IP, hostname, DHCP, NTP) now offer an immediate \"Restart now?\" button when the change requires a service restart."
+    },
+    {
+      "version": "1.0.46",
+      "date": "2026-04-23",
+      "notes": "### New\n- Fresh installs now ship with a Big Buck Bunny demo poster and trailer so the display has working content immediately, even before a TMDB API key is set.\n- Default interstitial slide that plays every 10 posters \u2014 always enabled.\n- Plex and Jellyfin playback banners can now be independently shown/hidden and have their own font color pickers.\n- Playback banner text is auto-fit to keep long strings on-screen.\n\n### Fixes\n- Theater Badges \"Generate\" button no longer triggers an accidental settings save.\n- Enabling Plex or Jellyfin immediately after entering a server URL now works.\n- Adding a TMDB API key on a fresh install correctly triggers the initial cache seed."
+    },
+    {
+      "version": "1.0.45",
+      "date": "2026-04-20",
+      "notes": "### New\n- Plex and Jellyfin integrations now have enable/disable checkboxes that gate webhook processing.\n- Animated theater marquee banner with chasing lights during fresh install and provisioning.\n\n### Improvements\n- Movie cards now show your preferred poster when one is set."
+    },
+    {
+      "version": "1.0.44",
+      "date": "2026-04-18",
+      "notes": "### New\n- Animated theater marquee banner with chasing lights during fresh install and provisioning.\n\n### Improvements\n- Movie cards now show your preferred poster when one is set."
+    },
+    {
+      "version": "1.0.43",
+      "date": "2026-04-18",
+      "notes": "### Improvements\n- Movie cards now show your preferred poster when one is set."
+    },
+    {
+      "version": "1.0.42",
+      "date": "2026-04-17",
+      "notes": "### Fixes\n- Fix \"TV Status Unknown\" flickering on the dashboard. Now keeps the last known good status and only shows \"unknown\" after 3 consecutive failures.\n\n### Improvements\n- CEC status updates faster after sending power commands."
+    },
+    {
+      "version": "1.0.41",
+      "date": "2026-04-17",
+      "notes": "### Improvements\n- CEC status updates faster after sending power commands."
+    },
+    {
+      "version": "1.0.40",
+      "date": "2026-04-17",
+      "notes": "### New: Live CEC TV Status Monitor\n- TV power status now updates automatically \u2014 no more stale \"TV is Off\" after sending power commands.\n- Dashboard TV Control panel now shows transition states (\"TV Turning On...\" / \"TV Turning Off...\"), TV name and HDMI port, and an active source indicator."
+    },
+    {
+      "version": "1.0.39",
+      "date": "2026-04-17",
+      "notes": "### Fixes\n- Fix Spotlight (manual) mode getting permanently stuck on a movie.\n- Fix animated posters flashing to the static poster during transitions.\n\n### Improvements\n- Animated posters now fade out smoothly over the last 1 second of the display cycle.\n- Poster display time minimum lowered from 5 to 3 seconds."
+    },
+    {
+      "version": "1.0.38",
+      "date": "2026-04-17",
+      "notes": "### Fixes\n- Fix Spotlight (manual) mode getting permanently stuck on a movie.\n- Fix animated posters flashing to the static poster during transitions.\n\n### Improvements\n- Animated posters now fade out smoothly over the last 1 second of the display cycle."
+    },
+    {
+      "version": "1.0.37",
+      "date": "2026-04-17",
+      "notes": "### Fixes\n- Fix Spotlight (manual) mode getting permanently stuck on a movie.\n- Fix animated posters flashing to the static poster during transitions."
+    },
+    {
+      "version": "1.0.36",
+      "date": "2026-04-17",
+      "notes": "### Fixes\n- Fix Spotlight (manual) mode getting permanently stuck on a movie.\n- Revert animated poster display changes from v1.0.33-v1.0.35."
+    },
+    {
+      "version": "1.0.35",
+      "date": "2026-04-17",
+      "notes": "### Fixes\n- Fix Spotlight (manual) mode getting permanently stuck on a movie.\n\n### Improvements\n- Animated posters now use the same rendering pipeline as static posters: transitions apply correctly when entering and leaving an animated poster, video loops seamlessly, and timing is consistent."
+    },
+    {
+      "version": "1.0.34",
+      "date": "2026-04-16",
+      "notes": "### Fixes\n- Fix Spotlight (manual) mode getting permanently stuck on a movie.\n- Fix animated posters flashing to the static poster during transitions."
+    },
+    {
+      "version": "1.0.33",
+      "date": "2026-04-16",
+      "notes": "### Fixes\n- Fix Spotlight (manual) mode getting permanently stuck on a movie.\n- Fix animated posters only playing once before reverting to the static poster."
+    },
+    {
+      "version": "1.0.32",
+      "date": "2026-04-16",
+      "notes": "### Fixes\n- Fix banner text overflowing when Plex or Jellyfin playback starts \u2014 the banner font size is now recalculated to fit.\n- Fix webhook URL copy button failing on HTTP connections.\n- Fix ACTIVE banner hardcoded to \"Now Playing\" instead of using your configured banner text.\n\n### Improvements\n- Integration banner font is now sent to the display when playback starts and restored to the idle font when playback stops."
+    },
+    {
+      "version": "1.0.31",
+      "date": "2026-04-16",
+      "notes": "### Fixes\n- Fix kiosk display not restarting after OTA update."
+    },
+    {
+      "version": "1.0.30",
+      "date": "2026-04-16",
+      "notes": "### Fixes\n- Fix info row icons blinking when display settings change.\n\n### Improvements\n- Bump default banner font size from 3vh to 6vh for better visibility on fresh installs.\n- Restart kiosk display automatically during OTA update so updated display code takes effect without manual intervention."
+    },
+    {
+      "version": "1.0.29",
+      "date": "2026-04-16",
+      "notes": "### Improvements\n- Format badge icons (Dolby Atmos, DTS:X, etc.) are now vertically centered on the info row."
+    },
+    {
+      "version": "1.0.28",
+      "date": "2026-04-13",
+      "notes": "### New\n- In-app \"Upgrade to Premiere\" flow for Matinee users \u2014 select a plan, enter your email, and check out directly from the License tab.\n\n### Improvements\n- Removed hardcoded default PIN from fresh installs (first-run setup is now required)."
+    },
+    {
+      "version": "1.0.27",
+      "date": "2026-04-13",
+      "notes": "### New\n- In-app \"Upgrade to Premiere\" flow for Matinee users \u2014 select a plan, enter your email, and check out directly from the License tab.\n\n### Improvements\n- Removed hardcoded default PIN from fresh installs (first-run setup is now required)."
+    },
+    {
+      "version": "1.0.26",
+      "date": "2026-04-13",
+      "notes": "### New\n- In-app \"Upgrade to Premiere\" flow for Matinee users \u2014 select a plan, enter your email, and check out directly from the License tab.\n\n### Improvements\n- Removed hardcoded default PIN from fresh installs (first-run setup is now required)."
+    },
+    {
+      "version": "1.0.25",
+      "date": "2026-04-10",
+      "notes": "### Security\n- Expanded code protection coverage."
+    },
+    {
+      "version": "1.0.24",
+      "date": "2026-04-10",
+      "notes": "### Security\n- Expanded code protection coverage to the FastAPI entry point and the kiosk display renderer."
+    },
+    {
+      "version": "1.0.23",
+      "date": "2026-04-10",
+      "notes": "### Security\n- Expanded code protection coverage to the auth and license route handlers."
+    },
+    {
+      "version": "1.0.22",
+      "date": "2026-04-10",
+      "notes": "### Security\n- Expanded code protection coverage to the API clients and route handlers, including the bcrypt/JWT auth helpers."
+    },
+    {
+      "version": "1.0.21",
+      "date": "2026-04-10",
+      "notes": "### Security\n- Expanded code protection coverage. Tier quota and slideshow logic are no longer readable in plain text."
+    },
+    {
+      "version": "1.0.20",
+      "date": "2026-04-09",
+      "notes": "### Improvements\n- Public release tarball trimmed to only the files needed to run the app."
+    },
+    {
+      "version": "1.0.19",
+      "date": "2026-04-09",
+      "notes": "### Fixes\n- Fix login prompt incorrectly appearing on the Hardware tab for Matinee users.\n- Fix release notes not appearing for the current version after a fresh install.\n- Fix fresh-install crash on ethernet-only Pi.\n- Fix service crash on fresh install (no A/B slots).\n\n### Improvements\n- Manifest URL field is now read-only by default with an Edit/Lock toggle.\n- Backend validates manifest URL before saving."
+    },
+    {
+      "version": "1.0.18",
+      "date": "2026-04-09",
+      "notes": "### Fixes\n- Fix fresh-install crash on ethernet-only Pi.\n- Fix service startup failure on fresh install.\n- Fix deprovision when the display process is still running.\n- Web installer now correctly runs full provisioning on a fresh Pi.\n\n### New\n- Added deprovision script for complete htMarquee removal (supports `--dry-run` and `--full`)."
+    },
+    {
+      "version": "1.0.17",
+      "date": "2026-04-09",
+      "notes": "### New\n- Web install script for `curl | bash` installs from htmarquee.com.\n\n### Fixes\n- Font size and color now survive reboots, service restarts, and system refresh.\n- Sudoers entry for OTA updates added to the install script.\n- Migrated old manifest URL to the new public location for existing installations."
+    },
+    {
+      "version": "1.0.16",
+      "date": "2026-04-08",
+      "notes": "### New\n- Adjustable banner font size with a slider (1.0\u20138.0vh range).\n- Banner font color picker \u2014 choose any color for the header text.\n- Public update distribution \u2014 all Pis now pull updates from the public manifest."
+    },
+    {
+      "version": "1.0.15",
+      "date": "2026-04-08",
+      "notes": "### New\n- Customizable banner fonts for the display header, with 8 built-in Google Fonts (Audiowide, Barlow Condensed, Bitcount Grid Double, Doto, Geo, Monoton, Sixtyfour, Zen Tokyo Zoo).\n- Upload custom .ttf/.otf/.woff/.woff2 font files for the banner.\n- Separate font selection for idle, Plex, and Jellyfin playback banners.\n- Font changes hot-apply via WebSocket \u2014 no restart needed.\n- Release notes now displayed in the Software Update section, with expandable history.\n\n### Fixes\n- Rollback progress bar now advances instead of staying stuck at 0%.\n- Rollback button is grayed out when no previous version is available."
+    },
+    {
+      "version": "1.0.14",
+      "date": "2026-04-07",
+      "notes": "### Fixes\n- LED off now clears the entire strip regardless of configured count.\n- Fixed OTA slot cleanup permission errors."
+    },
+    {
+      "version": "1.0.13",
+      "date": "2026-04-07",
+      "notes": "### Fixes\n- Fixed LED sections not graying out when GPIO is disabled.\n- OTA updates now install Pi-specific dependencies automatically."
+    },
+    {
+      "version": "1.0.12",
+      "date": "2026-04-07",
+      "notes": "### LED Strip Control\n- LED Strip Control grays out when GPIO is disabled.\n- GPIO toggle shows a restart prompt with a one-click restart button.\n- Added a GPIO pinout diagram to hardware settings."
+    },
+    {
+      "version": "1.0.11",
+      "date": "2026-04-05",
+      "notes": "### Fixes\n- Fix license tier detection \u2014 the UI no longer shows Matinee locks with a valid Premiere license."
+    },
+    {
+      "version": "1.0.9",
+      "date": "2026-04-05",
+      "notes": "### Security\n- Improved license code protection."
+    },
+    {
+      "version": "1.0.5",
+      "date": "2026-04-03",
+      "notes": "### Fixes\n- The app now correctly reports its release version instead of always showing v1.0.0."
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-04-03",
+      "notes": "Initial release."
+    }
+  ]
+}
