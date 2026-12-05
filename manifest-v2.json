@@ -1,20 +1,20 @@
 {
   "latest": {
-    "version": "2.0.0a2",
-    "released_at": "2026-12-05T21:31:07Z",
-    "changelog": "htMarquee V2 pre-release 2.0.0a2. A test build: not for general installation.",
+    "version": "2.0.0a3",
+    "released_at": "2026-12-05T22:25:16Z",
+    "changelog": "htMarquee V2 pre-release 2.0.0a3. A test build: not for general installation.",
     "min_version": "0.0.1",
-    "tarball_url": "https://github.com/htMarquee/htMarquee_app/releases/download/v2.0.0a2/htmarquee-2.0.0a2.tar.gz",
-    "tarball_sha256": "616a42c6aa335f39d0e33a55a655d8e3f9e68031d8267c99618181c6df83a9ea",
-    "signature_url": "https://github.com/htMarquee/htMarquee_app/releases/download/v2.0.0a2/htmarquee-2.0.0a2.tar.gz.sig",
-    "size_bytes": 50092029,
+    "tarball_url": "https://github.com/htMarquee/htMarquee_app/releases/download/v2.0.0a3/htmarquee-2.0.0a3.tar.gz",
+    "tarball_sha256": "4dbdb13438bdabcde5e2eb7bea609dbdcbd0e0142057deefc68ae5b71135d089",
+    "signature_url": "https://github.com/htMarquee/htMarquee_app/releases/download/v2.0.0a3/htmarquee-2.0.0a3.tar.gz.sig",
+    "size_bytes": 50012241,
     "requires_restart": true
   },
   "releases": [
     {
-      "version": "2.0.0a2",
+      "version": "2.0.0a3",
       "date": "2026-12-05",
-      "notes": "htMarquee V2 pre-release 2.0.0a2. A test build: not for general installation."
+      "notes": "htMarquee V2 pre-release 2.0.0a3. A test build: not for general installation."
     },
     {
       "version": "1.6.0",
